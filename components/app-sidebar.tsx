@@ -34,16 +34,19 @@ export interface NavItem {
   permission?: string;
 }
 
+// Spec 4.3: "watch means may see this menu entry and open this screen...
+// Drive your sidebar from watch" - deliberately not :read, since a role can
+// hold one without the other.
 export const NAV_ITEMS: NavItem[] = [
-  { href: "/", label: "Dashboard", icon: LayoutDashboardIcon },
-  { href: "/roles", label: "Roles", icon: ShieldIcon, permission: "role:read" },
-  { href: "/users", label: "Users", icon: UsersIcon, permission: "user:read" },
-  { href: "/permissions", label: "Permissions", icon: KeyIcon, permission: "permission:read" },
-  { href: "/categories", label: "Categories", icon: FolderTreeIcon, permission: "category:read" },
-  { href: "/brands", label: "Brands", icon: TagIcon, permission: "brand:read" },
-  { href: "/media", label: "Media Library", icon: ImageIcon, permission: "media:read" },
-  { href: "/attributes", label: "Attributes", icon: ListTreeIcon, permission: "attribute:read" },
-  { href: "/products", label: "Products", icon: PackageIcon, permission: "product:read" },
+  { href: "/", label: "Dashboard", icon: LayoutDashboardIcon, permission: "dashboard:watch" },
+  { href: "/roles", label: "Roles", icon: ShieldIcon, permission: "role:watch" },
+  { href: "/users", label: "Users", icon: UsersIcon, permission: "user:watch" },
+  { href: "/permissions", label: "Permissions", icon: KeyIcon, permission: "permission:watch" },
+  { href: "/categories", label: "Categories", icon: FolderTreeIcon, permission: "category:watch" },
+  { href: "/brands", label: "Brands", icon: TagIcon, permission: "brand:watch" },
+  { href: "/media", label: "Media Library", icon: ImageIcon, permission: "media:watch" },
+  { href: "/attributes", label: "Attributes", icon: ListTreeIcon, permission: "attribute:watch" },
+  { href: "/products", label: "Products", icon: PackageIcon, permission: "product:watch" },
 ];
 
 function NavLink({ item }: { item: NavItem }) {
